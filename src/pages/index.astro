@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Free Business Tools"
+  description="Free online business tools that run in your browser. Start with a professional invoice generator — fast, private, and free."
+  currentPath="/"
+>
+  <section class="hero">
+    <h1>Free Business Tools</h1>
+    <p>
+      Fast, private tools that run in your browser. No signup. No server uploads.
+      Built for speed — ready for more tools as we grow.
+    </p>
+  </section>
+
+  <section class="tool-grid" aria-label="Available tools">
+    <a class="tool-card" href="/invoice-generator">
+      <h2>Invoice Generator</h2>
+      <p>
+        Create a professional invoice with line items, tax, discounts, shipping, and
+        custom colors. Print or save as PDF.
+      </p>
+      <span class="tool-card__badge">Available now</span>
+    </a>
+
+    <div class="tool-card" aria-disabled="true" style="opacity: 0.65; cursor: default;">
+      <h2>Estimate Generator</h2>
+      <p>Send clear project estimates with totals and terms. Coming soon.</p>
+      <span class="tool-card__badge" style="color: var(--color-muted);">Coming soon</span>
+    </div>
+
+    <div class="tool-card" aria-disabled="true" style="opacity: 0.65; cursor: default;">
+      <h2>Receipt Maker</h2>
+      <p>Generate simple receipts for payments and cash sales. Coming soon.</p>
+      <span class="tool-card__badge" style="color: var(--color-muted);">Coming soon</span>
+    </div>
+  </section>
+</BaseLayout>

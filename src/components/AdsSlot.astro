@@ -1,0 +1,17 @@
+---
+interface Props {
+  label?: string;
+  placement?: 'top' | 'below';
+}
+
+const { label = 'Advertisement', placement = 'top' } = Astro.props;
+---
+
+<aside
+  class:list={['ads-slot', placement === 'below' && 'ads-slot--below', placement === 'top' && 'ads-slot--top']}
+  aria-label={label}
+  data-ads-slot={placement}
+>
+  <!-- Replace with your AdSense <ins> unit after approval -->
+  <span>{label}</span>
+</aside>

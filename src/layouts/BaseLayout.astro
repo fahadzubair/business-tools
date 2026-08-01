@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import AdsSlot from '../components/AdsSlot.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+  showTopAd?: boolean;
+}
+
+const {
+  title,
+  description = 'Free online business tools — create professional invoices and more in your browser.',
+  currentPath = '/',
+  showTopAd = true,
+} = Astro.props;
+
+const pageTitle = title.includes('BizTools') ? title : `${title} | BizTools`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <title>{pageTitle}</title>
+    <!--
+      After AdSense approval, add your script here:
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX"
+        crossorigin="anonymous"></script>
+    -->
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/">BizTools</a>
+        <nav class="nav" aria-label="Main">
+          <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Tools</a>
+          <a
+            href="/invoice-generator"
+            aria-current={currentPath === '/invoice-generator' ? 'page' : undefined}
+          >
+            Invoice Generator
+          </a>
+          <a href="/privacy" aria-current={currentPath === '/privacy' ? 'page' : undefined}>Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main">
+      {showTopAd && <AdsSlot placement="top" label="Ad placeholder — top banner" />}
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        © {new Date().getFullYear()} BizTools · Free browser-based business tools ·
+        <a href="/privacy">Privacy Policy</a>
+      </p>
+    </footer>
+  </body>
+</html>

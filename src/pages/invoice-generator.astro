@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdsSlot from '../components/AdsSlot.astro';
+import InvoiceApp from '../components/invoice/InvoiceApp.astro';
+---
+
+<BaseLayout
+  title="Invoice Generator"
+  description="Free invoice generator — add line items, tax, discount, shipping, custom colors, and download as PDF. Runs entirely in your browser."
+  currentPath="/invoice-generator"
+>
+  <InvoiceApp />
+  <AdsSlot placement="below" label="Ad placeholder — below tool" />
+</BaseLayout>

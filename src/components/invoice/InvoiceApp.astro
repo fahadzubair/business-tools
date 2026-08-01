@@ -1,0 +1,310 @@
+---
+---
+
+<div id="invoice-app">
+  <div class="page-toolbar no-print">
+    <h1>Invoice Generator</h1>
+    <div class="toolbar-actions">
+      <label class="currency-picker">
+        <span>Currency</span>
+        <select class="field-input" id="currency-select" aria-label="Invoice currency"></select>
+      </label>
+      <button type="button" class="btn" id="btn-colors" aria-expanded="false" aria-controls="color-panel">
+        Customize
+      </button>
+      <button type="button" class="btn" id="btn-reset">Reset</button>
+      <button type="button" class="btn btn--primary" id="btn-print">Download / Print PDF</button>
+    </div>
+  </div>
+
+  <div class="color-panel no-print" id="color-panel">
+    <label class="color-field">
+      Primary
+      <input type="color" id="color-primary" value="#1a2b4a" data-var="--color-primary" />
+    </label>
+    <label class="color-field">
+      Accent
+      <input type="color" id="color-accent" value="#2e7d32" data-var="--color-accent" />
+    </label>
+    <label class="color-field">
+      Page background
+      <input type="color" id="color-page" value="#f0f2f5" data-var="--color-page" />
+    </label>
+    <label class="color-field">
+      Invoice surface
+      <input type="color" id="color-surface" value="#ffffff" data-var="--color-surface" />
+    </label>
+    <button type="button" class="btn" id="btn-colors-reset">Reset colors</button>
+  </div>
+
+  <div class="invoice-paper" id="invoice-paper">
+    <header class="invoice-header">
+      <div class="logo-block">
+        <div class="logo-frame" id="logo-frame">
+          <label class="logo-upload" id="logo-upload" for="logo-input">
+            <span class="logo-upload__label">+ Add Your Logo</span>
+            <button type="button" class="logo-upload__remove no-print" id="logo-remove" aria-label="Remove logo">
+              ×
+            </button>
+            <input type="file" id="logo-input" accept="image/*" aria-label="Upload logo" />
+          </label>
+          <div class="logo-resize-handles no-print" id="logo-resize-handles" hidden>
+            <span class="logo-handle logo-handle--e" data-resize="e" role="slider" tabindex="0" aria-label="Drag to resize width"></span>
+            <span class="logo-handle logo-handle--s" data-resize="s" role="slider" tabindex="0" aria-label="Drag to resize height"></span>
+            <span class="logo-handle logo-handle--se" data-resize="se" role="slider" tabindex="0" aria-label="Drag to resize logo"></span>
+          </div>
+        </div>
+        <p class="logo-resize-hint no-print" id="logo-resize-hint" hidden>Drag edges or corner to resize</p>
+      </div>
+      <div class="invoice-title-block">
+        <h2>INVOICE</h2>
+        <div class="invoice-number">
+          <span>#</span>
+          <input class="field-input" type="text" id="invoice-number" value="1" aria-label="Invoice number" />
+        </div>
+      </div>
+    </header>
+
+    <div class="from-field">
+      <label class="field-label" for="from">Who is this from?</label>
+      <input class="field-input" type="text" id="from" placeholder="Who is this from?" autocomplete="organization" />
+    </div>
+
+    <div class="meta-grid">
+      <div class="parties">
+        <div>
+          <label class="field-label" for="bill-to">Bill To</label>
+          <input class="field-input" type="text" id="bill-to" placeholder="Who is this to?" autocomplete="name" />
+        </div>
+        <div>
+          <label class="field-label" for="ship-to">Ship To</label>
+          <input class="field-input" type="text" id="ship-to" placeholder="(optional)" />
+        </div>
+      </div>
+
+      <div class="meta-fields">
+        <div class="meta-row">
+          <label for="invoice-date">Date</label>
+          <input class="field-input" type="date" id="invoice-date" />
+        </div>
+        <div class="meta-row">
+          <label for="payment-terms">Payment Terms</label>
+          <div class="terms-controls">
+            <select class="field-input" id="payment-terms" aria-label="Payment terms">
+              <option value="">Select</option>
+              <option value="due_on_receipt">Due on Receipt</option>
+              <option value="net_15">Net 15</option>
+              <option value="net_30">Net 30</option>
+              <option value="net_60">Net 60</option>
+              <option value="net_90">Net 90</option>
+              <option value="custom">Custom</option>
+            </select>
+            <input
+              class="field-input"
+              type="text"
+              id="payment-terms-custom"
+              placeholder="Custom terms"
+              hidden
+              aria-label="Custom payment terms"
+            />
+          </div>
+        </div>
+        <div class="meta-row">
+          <label for="due-date">Due Date</label>
+          <input class="field-input" type="date" id="due-date" />
+        </div>
+        <div class="meta-row">
+          <label for="po-number">PO Number</label>
+          <input class="field-input" type="text" id="po-number" />
+        </div>
+      </div>
+    </div>
+
+    <div class="line-table-wrap">
+      <table class="line-table">
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Service</th>
+            <th scope="col">Description</th>
+            <th scope="col">Qty</th>
+            <th scope="col">Rate</th>
+            <th scope="col">Amount</th>
+            <th scope="col" class="no-print"><span class="visually-hidden">Remove</span></th>
+          </tr>
+        </thead>
+        <tbody id="line-items"></tbody>
+      </table>
+    </div>
+
+    <button type="button" class="add-line no-print" id="add-line">+ Line Item</button>
+
+    <div class="footer-grid">
+      <div class="notes-stack">
+        <div>
+          <label class="field-label" for="notes">Notes</label>
+          <textarea
+            class="field-textarea"
+            id="notes"
+            rows="3"
+            placeholder="Notes - any relevant information not already covered"></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="terms">Terms</label>
+          <textarea
+            class="field-textarea"
+            id="terms"
+            rows="3"
+            placeholder="Terms and conditions - late fees, payment methods, delivery schedule"></textarea>
+        </div>
+      </div>
+
+      <div class="totals" id="totals">
+        <div class="totals-row totals-row--muted">
+          <span>Subtotal</span>
+          <span class="totals-value" id="subtotal">$0.00</span>
+        </div>
+
+        <div class="totals-row">
+          <span>Tax</span>
+          <div class="tax-controls">
+            <input class="field-input" type="number" id="tax-rate" min="0" step="0.01" value="0" aria-label="Tax percent" />
+            <span>%</span>
+            <span class="totals-value" id="tax-amount">$0.00</span>
+          </div>
+        </div>
+
+        <div class="extras-links no-print" id="extras-links">
+          <button type="button" id="add-discount">+ Discount</button>
+          <button type="button" id="add-shipping">+ Shipping</button>
+        </div>
+
+        <div class="totals-row extra-row" id="discount-row" hidden>
+          <span>Discount</span>
+          <div class="discount-controls">
+            <select class="field-input discount-type" id="discount-type" aria-label="Discount type">
+              <option value="percent">%</option>
+              <option value="cash" id="discount-cash-option">$</option>
+            </select>
+            <input
+              class="field-input"
+              type="number"
+              id="discount"
+              min="0"
+              step="0.01"
+              value="0"
+              aria-label="Discount value"
+            />
+            <span class="totals-value" id="discount-amount">$0.00</span>
+            <button type="button" class="row-remove no-print" id="remove-discount" aria-label="Remove discount">×</button>
+          </div>
+        </div>
+
+        <div class="totals-row extra-row" id="shipping-row" hidden>
+          <span>Shipping</span>
+          <div class="paid-wrap">
+            <span class="currency-symbol">$</span>
+            <input class="field-input" type="number" id="shipping" min="0" step="0.01" value="0" aria-label="Shipping amount" />
+            <button type="button" class="row-remove no-print" id="remove-shipping" aria-label="Remove shipping">×</button>
+          </div>
+        </div>
+
+        <div class="totals-row totals-row--total">
+          <span>Total</span>
+          <span class="totals-value" id="total">$0.00</span>
+        </div>
+
+        <div class="totals-row">
+          <span>Amount Paid</span>
+          <div class="paid-wrap">
+            <span class="currency-symbol">$</span>
+            <input class="field-input" type="number" id="amount-paid" min="0" step="0.01" value="0" aria-label="Amount paid" />
+          </div>
+        </div>
+
+        <div class="totals-row totals-row--balance">
+          <span>Balance Due</span>
+          <span class="totals-value" id="balance-due">$0.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print-only document layout (matches professional invoice / credit-note style) -->
+  <article class="print-doc" id="invoice-print" aria-hidden="true">
+    <header class="print-doc__company">
+      <img class="print-doc__logo" id="print-logo" alt="Company logo" hidden />
+      <div class="print-doc__from" id="print-from"></div>
+    </header>
+
+    <h1 class="print-doc__title">Invoice</h1>
+
+    <div class="print-doc__meta">
+      <div class="print-doc__billto">
+        <div class="print-doc__label">Bill To</div>
+        <div class="print-doc__value" id="print-bill-to"></div>
+        <div class="print-doc__ship" id="print-ship-wrap" hidden>
+          <div class="print-doc__label">Ship To</div>
+          <div class="print-doc__value" id="print-ship-to"></div>
+        </div>
+      </div>
+      <div class="print-doc__refs">
+        <div class="print-doc__ref-row">
+          <span class="print-doc__label">Invoice</span>
+          <span class="print-doc__value" id="print-number"></span>
+        </div>
+        <div class="print-doc__ref-row">
+          <span class="print-doc__label">Date</span>
+          <span class="print-doc__value" id="print-date"></span>
+        </div>
+        <div class="print-doc__ref-row" id="print-due-wrap" hidden>
+          <span class="print-doc__label">Due Date</span>
+          <span class="print-doc__value" id="print-due"></span>
+        </div>
+        <div class="print-doc__ref-row" id="print-terms-wrap" hidden>
+          <span class="print-doc__label">Terms</span>
+          <span class="print-doc__value" id="print-terms-payment"></span>
+        </div>
+        <div class="print-doc__ref-row" id="print-po-wrap" hidden>
+          <span class="print-doc__label">PO</span>
+          <span class="print-doc__value" id="print-po"></span>
+        </div>
+      </div>
+    </div>
+
+    <table class="print-doc__table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Service</th>
+          <th>Description</th>
+          <th class="num">Qty</th>
+          <th class="num">Rate</th>
+          <th class="num">Amount</th>
+        </tr>
+      </thead>
+      <tbody id="print-lines"></tbody>
+    </table>
+
+    <div class="print-doc__totals">
+      <div class="print-doc__totals-rows" id="print-totals-rows"></div>
+      <div class="print-doc__grand">
+        <span class="print-doc__label">Total</span>
+        <span class="print-doc__grand-amount" id="print-total">$0.00</span>
+      </div>
+    </div>
+
+    <div class="print-doc__notes" id="print-notes-wrap" hidden>
+      <div class="print-doc__label">Notes</div>
+      <div id="print-notes"></div>
+    </div>
+    <div class="print-doc__notes" id="print-terms-wrap-bottom" hidden>
+      <div class="print-doc__label">Terms</div>
+      <div id="print-terms"></div>
+    </div>
+  </article>
+</div>
+
+<script>
+  import '../../scripts/invoice.js';
+</script>
